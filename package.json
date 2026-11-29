@@ -14,7 +14,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "7zip-min": "^3.0.2",
+    "7zip-min": "^3.0.3",
     "adm-zip": "^0.6.1",
     "compression": "^1.8.2",
     "express": "^5.3.0",
