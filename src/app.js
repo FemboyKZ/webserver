@@ -299,6 +299,8 @@ app.get("/{*splat}", async (req, res) => {
         const acceptHeader = req.get("Accept") || "";
         const wantsHtml = acceptHeader.includes("text/html");
         if ((req.query.raw === "1" || !wantsHtml) && !req.query.file) {
+          // The CS:GO downloader needs Content-Length; compressing drops it.
+          res.set("Cache-Control", "public, max-age=0, no-transform");
           return res.sendFile(realPath, (err) => {
             if (!err || res.headersSent) return;
             if (err.status === 416) {
