@@ -301,6 +301,8 @@ app.get("/{*splat}", async (req, res) => {
         if ((req.query.raw === "1" || !wantsHtml) && !req.query.file) {
           // The CS:GO downloader needs Content-Length; compressing drops it.
           res.set("Cache-Control", "public, max-age=0, no-transform");
+          if (reqPath.startsWith("/docs/"))
+            res.set("Access-Control-Allow-Origin", "https://docs.femboykz.com");
           return res.sendFile(realPath, (err) => {
             if (!err || res.headersSent) return;
             if (err.status === 416) {
