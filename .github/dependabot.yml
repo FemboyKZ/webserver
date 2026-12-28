@@ -13,4 +13,4 @@ updates:
     groups:
       "NPM Deps":
         applies-to: "version-updates"
-        patterns: ["*"]
+        patterns: ["**"]
